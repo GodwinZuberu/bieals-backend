@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import get_settings
-from app.routers import admin, auth, members, reference
+from app.routers import admin, auth, members, payments, reference
 from app.routers.stubs import foodstuff_router, loans_router, savings_router, turn_by_turn_router
 
 settings = get_settings()
@@ -32,6 +32,7 @@ app.include_router(auth.router)
 app.include_router(reference.router)
 app.include_router(admin.router)
 app.include_router(members.router)
+app.include_router(payments.router)
 app.include_router(savings_router)
 app.include_router(turn_by_turn_router)
 app.include_router(foodstuff_router)
